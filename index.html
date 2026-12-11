@@ -12,19 +12,20 @@
     <h1>TaskFlow</h1>
     <nav>
       <ul>
-        <li><a href="#">Dashboard</a> </li>
-        <li><a href="#">My Tasks</a> </li>
-        <li><a href="#">Categories</a> </li>
-        <li><a href="#">About</a> </li>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">My Tasks</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">About</a></li>
       </ul>
     </nav>
     <span>User information</span>
   </header>
+
   <main>
     <section>
       <h2>Dashboard Overview</h2>
-      <div> 
-        <h3>Total Tasks</h3> 
+      <div>
+        <h3>Total Tasks</h3>
         <p>15</p>
       </div>
       <div>
@@ -40,28 +41,29 @@
         <p>17</p>
       </div>
     </section>
+
     <section>
       <h2>Create New Task</h2>
       <form>
         <fieldset>
-          <legend> New Task Details</legend>
-          <label for="task-title"> Task Title </label>
-          <input type="text" id="task-title">
+          <legend>New Task Details</legend>
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" name="task-title">
 
-          <label for="description"> Description </label>
+          <label for="description">Description</label>
           <textarea name="description" id="description"></textarea>
 
-          <label for="due-date"> Due Date </label>
-          <input type="date" id="due-date">
+          <label for="due-date">Due Date</label>
+          <input type="date" id="due-date" name="due-date">
 
-          <label for="priority"> Priority </label>
+          <label for="priority">Priority</label>
           <select name="priority" id="priority">
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>
           </select>
 
-          <label for="category"> Category </label>
+          <label for="category">Category</label>
           <select name="category" id="category">
             <option value="personal">Personal</option>
             <option value="education">Education</option>
@@ -69,13 +71,154 @@
             <option value="health">Health</option>
             <option value="other">Other</option>
           </select>
-          <label for="task-title"> Task Title </label>
-          <label for="task-title"> Task Title </label>
-          <label for="task-title"> Task Title </label>
+
+          <label for="status">Status</label>
+          <select name="status" id="status">
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+
+          <label for="taskReminder">Task Reminder</label>
+          <input type="checkbox" id="taskReminder" name="taskReminder">
         </fieldset>
+        <button type="submit" id="submit">Submit Task</button>
+      </form>
+    </section>
+
+    <section id="tasks">
+      <h2>Task List</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Actions</th>
+            <th>Done</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HTML</td>
+            <td>Study Hyper-text-Markup language</td>
+            <td>2026-11-12</td>
+            <td>High</td>
+            <td>Education</td>
+            <td>Completed</td>
+            <td>
+              <button type="button">Edit</button>
+              <button type="button">Delete</button>
+            </td>
+            <td><input type="checkbox" checked></td>
+          </tr>
+          <tr>
+            <td>Gym</td>
+            <td>Go for a 30 minute workout</td>
+            <td>2027-2-10</td>
+            <td>Low</td>
+            <td>Health</td>
+            <td>pending</td>
+            <td>
+              <button type="button">Edit</button>
+              <button type="button">Delete</button>
+            </td>
+            <td><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td>Meeting</td>
+            <td>Prepare notes for the church app meeting</td>
+            <td>2026-12-23</td>
+            <td>High</td>
+            <td>Personal</td>
+            <td>In Progress</td>
+            <td>
+              <button type="button">Edit</button>
+              <button type="button">Delete</button>
+            </td>
+            <td><input type="checkbox"></td>
+          </tr>
+          <tr>
+            <td>Shop</td>
+            <td>Get vegetables and bread for the week</td>
+            <td>2026-12-1</td>
+            <td>Low</td>
+            <td>other</td>
+            <td>completed</td>
+            <td>
+              <button type="button">Edit</button>
+              <button type="button">Delete</button>
+            </td>
+            <td><input type="checkbox" checked></td>
+          </tr>
+          <tr>
+            <td>CSS</td>
+            <td>Practice Flexbox and Grid layouts</td>
+            <td>2026-12-18</td>
+            <td>Medium</td>
+            <td>Education</td>
+            <td>Pending</td>
+            <td>
+              <button type="button">Edit</button>
+              <button type="button">Delete</button>
+            </td>
+            <td><input type="checkbox"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="categories">
+      <h2>Task Categories</h2>
+      <ol>
+        <li><b>Personal:</b> Daily activities and personal responsibilities.</li>
+        <li><b>Education:</b> Assignments, studying, and academic activities.</li>
+        <li><b>Work:</b> Professional tasks and work-related responsibilities.</li>
+        <li><b>Health:</b> Exercise, fitness, and health-related activities.</li>
+        <li><b>Other:</b> Activities that do not belong to the categories above.</li>
+      </ol>
+    </section>
+
+    <section id="search">
+      <h2>Task search and filter</h2>
+      <form id="searchForm">
+        <fieldset>
+          <legend>Find tasks</legend>
+          <label for="searchTask">Search by Task Name</label>
+          <input type="search" id="searchTask" name="searchTask" placeholder="Enter task name">
+
+          <label for="filterCategory">Category</label>
+          <select name="filterCategory" id="filterCategory">
+            <option value="">All Categories</option>
+            <option value="personal">Personal</option>
+            <option value="education">Education</option>
+            <option value="work">Work</option>
+            <option value="health">Health</option>
+            <option value="other">Other</option>
+          </select>
+
+          <label for="filterStatus">Status</label>
+          <select name="filterStatus" id="filterStatus">
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="inProgress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </fieldset>
+        <button type="submit" id="searchbtn">Search</button>
       </form>
     </section>
   </main>
+
+  <footer id="about">
+    <p>TaskFlow</p>
+    <p>&copy; 2026 TaskFlow. All rights reserved.</p>
+    <p>Developed by Chibsa</p>
+    <p>Contact: <a href="https://vercel.app">Chibsa</a></p>
+  </footer>
 </body>
 
 </html>
